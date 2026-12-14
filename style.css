@@ -1,0 +1,112 @@
+:root {
+  font-family: "DM Sans", "Segoe UI", sans-serif;
+  color: #17333d;
+  background: #eaf0ef;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  --ink: #17333d;
+  --muted: #788a8d;
+  --green: #14866d;
+  --border: #e7ecea;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; min-width: 320px; min-height: 100vh; }
+button, input { font: inherit; }
+button { cursor: pointer; }
+.app { display: grid; grid-template-columns: 390px minmax(0, 1fr); height: 100vh; min-height: 600px; }
+.panel { z-index: 500; display: flex; flex-direction: column; padding: 28px 25px 19px; background: #fff; box-shadow: 7px 0 25px #183e3c12; }
+.brand { display: flex; align-items: center; gap: 12px; }
+.brand-icon { display: grid; place-items: center; width: 43px; height: 43px; border-radius: 14px; color: #fff; background: #14866d; font-size: 30px; line-height: 1; }
+.eyebrow { margin: 0 0 1px; color: #8d9c9b; font-size: 9px; font-weight: 700; letter-spacing: 1.65px; }
+h1 { margin: 0; font: 800 24px/1.2 "Segoe UI", sans-serif; letter-spacing: -1px; }
+h1 span { color: #14866d; }
+.intro { margin: 20px 0 19px; max-width: 290px; color: #79898a; font-size: 13px; line-height: 1.55; }
+.planner { padding: 15px; border: 1px solid var(--border); border-radius: 15px; background: #fbfcfb; }
+.location-row { position: relative; display: flex; align-items: center; height: 43px; padding: 0 8px; border: 1px solid #e6ece9; border-radius: 9px; background: white; }
+.location-row:focus-within { border-color: #84beae; box-shadow: 0 0 0 3px #14866d12; }
+.location-row input { min-width: 0; flex: 1; height: 100%; padding: 0 8px; border: 0; outline: 0; color: var(--ink); background: transparent; font-size: 12px; }
+.location-row input::placeholder { color: #9aa8a6; }
+.point-dot { flex: 0 0 auto; width: 9px; height: 9px; border-radius: 50%; }
+.origin-dot { background: #168a70; box-shadow: 0 0 0 3px #168a701e; }
+.destination-dot { background: #ec795f; box-shadow: 0 0 0 3px #ec795f21; }
+.search-button { width: 30px; height: 30px; border: 0; border-radius: 7px; color: #748582; background: transparent; font-size: 23px; }
+.search-button:hover { color: var(--green); background: #eef7f4; }
+.route-connector { height: 13px; margin-left: 12px; border-left: 1px dashed #b5c5c0; }
+.planner-actions { display: flex; gap: 8px; margin-top: 13px; }
+.button { border: 0; border-radius: 9px; font-size: 12px; font-weight: 700; }
+.button-primary { display: flex; flex: 1; align-items: center; justify-content: center; gap: 9px; height: 40px; color: white; background: #14866d; transition: background .15s, transform .15s; }
+.button-primary:hover { transform: translateY(-1px); background: #0e755e; }
+.button-primary:disabled { cursor: wait; opacity: .7; }
+.icon-button { width: 40px; border: 1px solid #e6ece9; border-radius: 9px; color: #657976; background: white; font-size: 19px; }
+.icon-button:hover { color: var(--green); border-color: #a7cec2; }
+.locate-button { display: flex; align-items: center; justify-content: center; gap: 7px; margin: 12px auto 0; padding: 4px; border: 0; color: #14866d; background: transparent; font-size: 11px; font-weight: 600; }
+.locate-button:hover { color: #0c604e; }
+.locate-button span { font-size: 17px; }
+.category-filters { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 13px; margin-top: 15px; }
+.category-filters p { width: 100%; margin: 0 0 1px; color: #8d9c9b; font-size: 9px; font-weight: 700; letter-spacing: 1.3px; }
+.category-filters label { display: inline-flex; align-items: center; gap: 5px; color: #617370; font-size: 10px; cursor: pointer; }
+.category-filters input { width: 13px; height: 13px; margin: 0; accent-color: #14866d; }
+.legend-dot { width: 8px; height: 8px; border-radius: 50%; }
+.restaurant-dot { background: #e8795f; }
+.green-dot { background: #54a879; }
+.tourism-dot { background: #8670c7; }
+.search-results { position: relative; z-index: 2; display: grid; gap: 4px; max-height: 180px; overflow: auto; margin-top: 8px; }
+.search-results[hidden] { display: none; }
+.place-result { padding: 9px 10px; border: 1px solid #e9efed; border-radius: 7px; color: #526966; background: #fff; text-align: left; font-size: 11px; line-height: 1.4; }
+.place-result:hover { border-color: #a7cec2; background: #f3faf7; }
+.route-summary { flex: 1; min-height: 120px; overflow: auto; margin-top: 18px; }
+.empty-state { display: flex; flex-direction: column; align-items: center; padding: 27px 12px; text-align: center; }
+.empty-icon { display: grid; place-items: center; width: 39px; height: 39px; margin-bottom: 12px; border-radius: 12px; color: #14866d; background: #edf7f3; font-size: 21px; }
+.empty-state strong { color: #35514f; font-size: 12px; }
+.empty-state p { margin: 6px 0 0; color: #8a9a98; font-size: 11px; line-height: 1.5; }
+.summary-top { display: flex; align-items: center; gap: 17px; padding: 12px 0 17px; border-bottom: 1px solid var(--border); }
+.metric strong { display: block; color: #1b393f; font: 700 20px "Segoe UI", sans-serif; letter-spacing: -.5px; }
+.metric span { color: #8a9997; font-size: 10px; }
+.steps-heading { margin: 17px 0 7px; color: #38514f; font-size: 11px; font-weight: 700; }
+.steps { margin: 0; padding: 0; list-style: none; }
+.steps li { position: relative; display: flex; gap: 10px; min-height: 38px; padding: 7px 0 7px 2px; color: #627572; font-size: 11px; line-height: 1.45; }
+.steps li:not(:last-child)::after { position: absolute; top: 24px; bottom: -7px; left: 8px; border-left: 1px solid #dfe9e5; content: ""; }
+.step-icon { z-index: 1; display: grid; flex: 0 0 17px; place-items: center; height: 17px; border-radius: 50%; color: #14866d; background: #eaf5f1; font-size: 10px; }
+.error-message { margin: 12px 0; padding: 10px; border: 1px solid #f3d9d3; border-radius: 8px; color: #a74734; background: #fff7f5; font-size: 11px; line-height: 1.5; }
+.map-note { margin: 13px 0; color: #9aa6a4; font-size: 10px; line-height: 1.45; }
+footer { display: flex; justify-content: space-between; padding-top: 13px; border-top: 1px solid #edf0ef; color: #9aa6a4; font-size: 9px; }
+.online-indicator { display: flex; align-items: center; gap: 5px; }
+.online-indicator i { width: 6px; height: 6px; border-radius: 50%; background: #45b58e; }
+.map-wrap { position: relative; min-width: 0; min-height: 0; }
+#map { width: 100%; height: 100%; background: #dce8e3; }
+.map-hint { position: absolute; z-index: 400; right: 20px; bottom: 23px; padding: 10px 13px; border: 1px solid #ffffffc9; border-radius: 9px; color: #60736e; background: #fffffff0; box-shadow: 0 3px 14px #183e3c16; font-size: 11px; }
+.map-hint span { margin-right: 5px; color: #14866d; font-size: 15px; font-weight: 700; }
+.map-home { position: absolute; z-index: 400; top: 17px; right: 17px; display: grid; place-items: center; width: 39px; height: 39px; border: 0; border-radius: 10px; color: #31514c; background: white; box-shadow: 0 2px 12px #183e3c22; font-size: 21px; }
+.map-home:hover { color: var(--green); }
+.custom-marker { display: grid; place-items: center; width: 31px; height: 31px; border: 3px solid white; border-radius: 50% 50% 50% 5px; box-shadow: 0 3px 9px #0e2e2a55; color: #fff; transform: rotate(-45deg); }
+.custom-marker span { transform: rotate(45deg); font: 700 12px "Segoe UI", sans-serif; }
+.marker-origin { background: #168a70; }
+.marker-destination { background: #e9785d; }
+.leaflet-control-attribution { font-size: 9px !important; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; clip-path: inset(50%); }
+
+@media (max-width: 760px) {
+  .app { grid-template-columns: 1fr; grid-template-rows: auto minmax(300px, 1fr); height: 100dvh; min-height: 650px; }
+  .panel { padding: 17px 18px 12px; }
+  .brand-icon { width: 37px; height: 37px; border-radius: 12px; font-size: 26px; }
+  h1 { font-size: 21px; }
+  .intro { margin: 10px 0 11px; font-size: 12px; }
+  .planner { padding: 10px; }
+  .location-row { height: 38px; }
+  .route-connector { height: 8px; }
+  .planner-actions { margin-top: 9px; }
+  .button-primary, .icon-button { height: 36px; }
+  .locate-button { margin-top: 6px; }
+  .category-filters { gap: 7px 12px; margin-top: 9px; }
+  .category-filters p { display: none; }
+  .route-summary { display: block; flex: 0 1 auto; max-height: 140px; min-height: 0; margin-top: 6px; }
+  .empty-state { padding: 10px; }
+  .empty-icon { width: 30px; height: 30px; margin-bottom: 6px; }
+  .summary-top { padding: 7px 0 9px; }
+  .metric strong { font-size: 16px; }
+  .steps-heading { margin-top: 9px; }
+  .map-note, footer { display: none; }
+  .map-wrap { min-height: 0; }
+  .map-hint { right: 12px; bottom: 13px; }
+}
